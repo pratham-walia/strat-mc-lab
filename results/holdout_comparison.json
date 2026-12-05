@@ -1,0 +1,40 @@
+{
+  "A_naive": {
+    "param_cfg": {
+      "lookback": 24,
+      "entry_z": 2.5,
+      "exit_z": 1.0,
+      "vol_target": 0.5
+    },
+    "ann_return": -0.31739275759118074,
+    "ann_vol": 0.25070009878002797,
+    "sharpe": -1.3979542548782746,
+    "mdd": -0.4041035700519092,
+    "hit_rate": 0.48335315101070153,
+    "turnover": 0.049919881671391594,
+    "cost_drag": 0.4372981634413906,
+    "n_trades": 405,
+    "prob_sharpe_neg": 1.0,
+    "total_return": -0.2978679909236901,
+    "equity_final": 0.7021320090763099
+  },
+  "B_mc_robust": {
+    "param_cfg": {
+      "lookback": 48.0,
+      "entry_z": 2.0,
+      "exit_z": 0.5,
+      "vol_target": 0.5
+    },
+    "ann_return": 0.1159100696621893,
+    "ann_vol": 0.35082262481507825,
+    "sharpe": 0.48751448099714684,
+    "mdd": -0.3689932754077102,
+    "hit_rate": 0.48717948717948717,
+    "turnover": 0.042524343646000246,
+    "cost_drag": 0.3725132503389625,
+    "n_trades": 345,
+    "prob_sharpe_neg": 0.0,
+    "total_return": 0.10690762224599148,
+    "equity_final": 1.1069076222459915
+  }
+}

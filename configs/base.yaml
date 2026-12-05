@@ -1,0 +1,17 @@
+data:
+  source: binance_btc
+  symbol: BTCUSDT
+  start: "2022-01-01"
+  end: null
+  cache_dir: data
+
+split:
+  holdout_start: "2026-01-01"
+  min_holdout_bars: 2000
+
+backtest:
+  cost_bps: 10
+  delay_bars: 0
+
+selection:
+  trade_count_tolerance: 0.30

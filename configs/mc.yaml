@@ -1,0 +1,51 @@
+data:
+  source: binance_btc
+  symbol: BTCUSDT
+  start: "2022-01-01"
+  end: null
+  cache_dir: data
+
+split:
+  holdout_start: "2026-01-01"
+  min_holdout_bars: 2000
+
+backtest:
+  cost_bps: 10
+  delay_bars: 0
+
+strategy:
+  param_grid:
+    - {lookback: 24,  entry_z: 2.0, exit_z: 0.5, vol_target: 0.5}
+    - {lookback: 24,  entry_z: 2.5, exit_z: 1.0, vol_target: 0.5}
+    - {lookback: 48,  entry_z: 2.0, exit_z: 0.5, vol_target: 0.5}
+    - {lookback: 48,  entry_z: 2.5, exit_z: 1.0, vol_target: 1.0}
+    - {lookback: 72,  entry_z: 2.0, exit_z: 0.5, vol_target: 1.0}
+    - {lookback: 96,  entry_z: 2.5, exit_z: 1.0, vol_target: 1.0}
+
+perturbations:
+  - {}                                     # baseline
+  - {noise_sigma: 0.001}
+  - {noise_sigma: 0.005}
+  - {vol_multiplier: 1.5}
+  - {vol_multiplier: 2.5}
+  - {jump_intensity: 0.002, jump_size: 0.02}
+  - {missing_p: 0.01}
+  - {missing_p: 0.05}
+  - {cost_bps: 0.0}
+  - {cost_bps: 5.0}
+  - {cost_bps: 10.0}
+  - {swap_p: 0.05}
+
+montecarlo:
+  n_seeds: 20
+  seed0: 0
+  bootstrap: block
+  block_size: 20
+  max_runs: 2000
+  n_jobs: 1              # set to 4 on your machine if it can handle it
+
+selection:
+  trade_count_tolerance: 0.30
+
+output:
+  dir: results
