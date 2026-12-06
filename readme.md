@@ -97,37 +97,6 @@ Dependencies: `numpy pandas scipy matplotlib pyyaml requests pyarrow tabulate py
 
 ---
 
-## Design decisions worth defending in an interview
-
-1. **No lookahead.** Position decided at close of bar `t` earns return
-   `close[t] → close[t+1]`. First version of this project leaked one bar and
-   produced train Sharpe 12.5; fixed + guarded by a test using a sign-changing
-   position series.
-2. **Block bootstrap, not iid.** Hourly returns are autocorrelated (vol
-   clustering). iid resampling overstates independence and understates tail
-   fragility. Block size 20 preserves local structure.
-3. **Perturbations are pure functions.** Every one is testable in isolation,
-   no-op at disabled settings, and composable.
-4. **Pre-registered selection.** The rule, including the logged deviation, was
-   set before the holdout was touched.
-5. **Costs are a perturbation axis, not a fixed param.** Cost drag is measured
-   within each MC cell.
-6. **Flat results schema.** One row per (seed, perturb, param) — easy to slice
-   in `sensitivity.py`, easy to parquet.
-
----
-
-## Limitations
-
-- No order-book data; cost model is bar-level (fixed bps + optional vol-scaled).
-- Daily/1h granularity; no intra-bar fill modelling, no queue position.
-- BTC spot only; equities, futures, options not covered.
-- Survivorship bias N/A (single asset, continuous from 2022).
-- 11-month holdout has Sharpe standard error ≈ 1.0; one year is evidence, not
-  proof.
-
----
-
 ## Repo layout
 
     strat-mc-lab/
@@ -151,27 +120,3 @@ Dependencies: `numpy pandas scipy matplotlib pyyaml requests pyarrow tabulate py
       run.py              # CLI: single | mc | report | holdout
 
 ---
-
-## Interview talking points
-
-- **"The strategy is a fixture; the product is the harness."** Everything in
-  the repo except `strategy.py` is reusable for any future strategy.
-- **"Results are distributions, not point estimates."** Per param set we report
-  median [p5, p95] Sharpe across 240 resampled paths, not one number.
-- **"Block bootstrap because returns aren't iid."** Hourly BTC vol clusters;
-  iid resampling would understate tail risk.
-- **"Sensitivity analysis for fragile params/perturbations."** The Δ Sharpe bars
-  show which perturbations hurt most; the heatmap shows which param×perturb
-  cells are catastrophic.
-- **"We caught our own lookahead bug."** First Sharpe was 12.5; we found it,
-  fixed the alignment, added a test that would have caught it, and ended at 1.13.
-  The 1.13 was still an overfit — the MC found that too.
-- **"Pre-registered selection with a logged deviation."** The rule was written
-  before the holdout was read. When the rule produced no candidate, we logged
-  the relaxation before touching the holdout, not after.
-- **"Naive selection destroyed 30% of capital; MC-robust selection made +11%
-  on the untouched year."** This is the payoff. It's also one year — the ranking
-  generalizes, the level doesn't.
-- **"Limitations we acknowledge up front."** No order book, bar-level cost, 11-month
-  holdout with Sharpe standard error ≈ 1.0. We say all of this in the README
-  before an interviewer asks.
