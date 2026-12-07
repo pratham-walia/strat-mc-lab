@@ -120,3 +120,9 @@ Dependencies: `numpy pandas scipy matplotlib pyyaml requests pyarrow tabulate py
       run.py              # CLI: single | mc | report | holdout
 
 ---
+
+## Example output
+
+The chart below is generated from synthetic demo data (a normal distribution, mean 0.08%, std 2%) purely to demonstrate the plotting pipeline. Swap in real simulated path returns to get meaningful results.
+
+<img width="1200" height="600" alt="bb5d8961-eb88-44dc-8399-5e719b108614" src="https://github.com/user-attachments/assets/124f4f5b-3527-44e0-b232-720823f78dbb" />
